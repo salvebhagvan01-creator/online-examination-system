@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Online Examination System - Learn about our platform, mission, and the team behind it.">
+  <title>About Us - Online Examination System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a1e; margin: 0; padding: 0; }
+
+    .home-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(10,10,30,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand .logo { width: 36px; height: 36px; background: linear-gradient(135deg,#6c63ff,#48cfad); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .nav-brand span { font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn { background: linear-gradient(135deg,#6c63ff,#48cfad); color: #fff !important; padding: 8px 20px; border-radius: 50px; font-weight: 600 !important; }
+
+    .page-hero {
+      padding: 140px 20px 70px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.18) 0%, transparent 60%), #0a0a1e;
+    }
+    .page-hero .label { font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; color: #6c63ff; text-transform: uppercase; margin-bottom: 12px; }
+    .page-hero h1 { font-size: clamp(2rem,5vw,3.5rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    .section { padding: 70px 20px; }
+    .section.alt { background: #0d0d28; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    @media(max-width:768px) { .about-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+    .about-visual {
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(72,207,173,0.1));
+      border: 1px solid rgba(108,99,255,0.25); border-radius: 24px;
+      padding: 50px 30px; text-align: center;
+    }
+    .about-visual .big-icon { font-size: 5rem; display: block; margin-bottom: 18px; }
+    .about-visual h3 { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .about-visual p { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.6; }
+
+    .about-text h2 { font-size: clamp(1.6rem,3.5vw,2.4rem); font-weight: 800; color: #fff; margin-bottom: 14px; }
+    .about-text p { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 20px; }
+    .about-points { list-style: none; padding: 0; margin: 0; }
+    .about-points li { display: flex; align-items: flex-start; gap: 12px; color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 14px; line-height: 1.5; }
+    .about-points li .check { color: #48cfad; font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    .contact-card {
+      margin-top: 28px; padding: 20px;
+      background: rgba(108,99,255,0.1); border-left: 3px solid #6c63ff; border-radius: 6px;
+    }
+    .contact-card p { margin: 0 0 6px; color: rgba(255,255,255,0.75); font-size: 0.88rem; }
+    .contact-card strong { color: #fff; }
+    .contact-card a { color: #6c63ff; text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 50px; }
+    .stat-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+    }
+    .stat-box h3 { font-size: 2rem; font-weight: 900; background: linear-gradient(135deg,#6c63ff,#48cfad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom: 6px; }
+    .stat-box p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+
+    .home-footer {
+      background: #06060f; padding: 36px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    .home-footer p { font-size: 0.82rem; color: rgba(255,255,255,0.3); margin: 0; }
+
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .page-hero { animation: fadeInUp 0.7s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="home-nav">
+    <a href="index.html" class="nav-brand">
+      <div class="logo">📝</div>
+      <span>Online Examination System</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="nav-btn">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="label">Our Story</div>
+    <h1>About Online Examination System</h1>
+    <p>A modern, secure platform built to make online examinations simple, fair, and accessible for every student and educator.</p>
+  </div>
+
+  <!-- About Section -->
+  <section class="section alt">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <span class="big-icon">🎓</span>
+          <h3>Built for Students</h3>
+          <p>A beginner-friendly platform that makes online exams simple, fair, and effective for everyone — from anywhere, on any device.</p>
+        </div>
+        <div class="about-text">
+          <h2>Who We Are</h2>
+          <p>Online Examination System is an online examination system designed to make education accessible and evaluation fair. Our platform combines exam management with learning resources — all in one place.</p>
+          <ul class="about-points">
+            <li><span class="check">✅</span> Built with Node.js, Express, and MongoDB — fast and reliable.</li>
+            <li><span class="check">✅</span> Secure JWT authentication with bcrypt password hashing.</li>
+            <li><span class="check">✅</span> Mobile responsive — works on phone, tablet, and desktop.</li>
+            <li><span class="check">✅</span> Admin tools for teachers to manage everything with ease.</li>
+            <li><span class="check">✅</span> Reference videos, notes &amp; PYQs for complete exam preparation.</li>
+          </ul>
+          <div class="contact-card">
+            <p><strong>📞 Contact & Ownership Details</strong></p>
+            <p>Owner: <strong>Bhagvan Salve</strong></p>
+            <p>Phone: <strong>8928119408</strong></p>
+            <p>Email: <a href="mailto:salvebhagvan01@gmail.com">salvebhagvan01@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-box"><h3>100%</h3><p>Secure &amp; Trusted</p></div>
+        <div class="stat-box"><h3>24/7</h3><p>Platform Availability</p></div>
+        <div class="stat-box"><h3>BCrypt</h3><p>Password Protection</p></div>
+        <div class="stat-box"><h3>JWT</h3><p>Token-Based Auth</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <p>© 2026 Online Examination System. All rights reserved. Built with ❤️ for education.</p>
+  </footer>
+
+</body>
+</html>

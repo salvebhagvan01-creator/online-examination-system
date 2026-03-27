@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Terms and Conditions for Online Examination System - Please read before using our platform.">
+  <title>Terms & Conditions - Online Examination System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a1e; margin: 0; padding: 0; }
+
+    .home-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(10,10,30,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand .logo { width: 36px; height: 36px; background: linear-gradient(135deg,#6c63ff,#48cfad); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .nav-brand span { font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn { background: linear-gradient(135deg,#6c63ff,#48cfad); color: #fff !important; padding: 8px 20px; border-radius: 50px; font-weight: 600 !important; }
+
+    .page-hero {
+      padding: 140px 20px 70px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.15) 0%, transparent 55%), #0a0a1e;
+      animation: fadeInUp 0.7s ease;
+    }
+    .page-hero .label { font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; color: #6c63ff; text-transform: uppercase; margin-bottom: 12px; }
+    .page-hero h1 { font-size: clamp(2rem,5vw,3.2rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    .section { padding: 70px 20px; }
+    .container { max-width: 840px; margin: 0 auto; }
+
+    .tnc-box {
+      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; overflow: hidden;
+    }
+    .tnc-item {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer; transition: background 0.2s;
+    }
+    .tnc-item:last-child { border-bottom: none; }
+    .tnc-item:hover { background: rgba(255,255,255,0.03); }
+    .tnc-header { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; }
+    .tnc-header h4 { font-size: 0.95rem; font-weight: 600; color: #fff; margin: 0; }
+    .tnc-arrow { color: rgba(255,255,255,0.4); transition: transform 0.3s; font-size: 0.85rem; }
+    .tnc-body { display: none; padding: 0 26px 22px; font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+    .tnc-item.open .tnc-arrow { transform: rotate(180deg); }
+    .tnc-item.open .tnc-body { display: block; }
+
+    .notice-box {
+      margin-bottom: 40px; padding: 18px 22px;
+      background: rgba(108,99,255,0.08); border: 1px solid rgba(108,99,255,0.2);
+      border-radius: 12px; font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.7;
+    }
+    .notice-box strong { color: #a78bfa; }
+
+    .home-footer {
+      background: #06060f; padding: 36px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    .home-footer p { font-size: 0.82rem; color: rgba(255,255,255,0.3); margin: 0; }
+
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="home-nav">
+    <a href="index.html" class="nav-brand">
+      <div class="logo">📝</div>
+      <span>Online Examination System</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="nav-btn">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="label">Legal</div>
+    <h1>Terms &amp; Conditions</h1>
+    <p>By using Online Examination System, you agree to the following terms. Please read them carefully before registering or using the platform.</p>
+  </div>
+
+  <!-- Terms Content -->
+  <section class="section">
+    <div class="container">
+
+      <div class="notice-box">
+        <strong>Last Updated: March 2026</strong> — These terms apply to all registered students and administrators using the Online Examination System platform.
+      </div>
+
+      <div class="tnc-box">
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header">
+            <h4>📋 1. Use of the Platform</h4>
+            <span class="tnc-arrow">▼</span>
+          </div>
+          <div class="tnc-body">Online Examination System is intended for educational use only. You must register with accurate personal information. Creating fake accounts or sharing login credentials is strictly prohibited and may result in permanent account suspension.</div>
+        </div>
+
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header">
+            <h4>🎓 2. Exam Integrity</h4>
+            <span class="tnc-arrow">▼</span>
+          </div>
+          <div class="tnc-body">Students must complete exams independently and honestly. Any form of cheating, copying, or using external assistance during an examination is a violation of these terms and may result in disqualification and account suspension.</div>
+        </div>
+
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header">
+            <h4>🔒 3. Privacy &amp; Data</h4>
+            <span class="tnc-arrow">▼</span>
+          </div>
+          <div class="tnc-body">We collect your name, email, and exam performance data to provide our service. We do not sell or share your personal data with third parties. Your password is encrypted using bcrypt and stored securely. We do not store plaintext passwords.</div>
+        </div>
+
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header">
+            <h4>📁 4. Content Ownership</h4>
+            <span class="tnc-arrow">▼</span>
+          </div>
+          <div class="tnc-body">All exam questions, notes, and reference material on Online Examination System are the property of the respective administrators or educators. Students may not copy, redistribute, or reproduce this content without explicit permission.</div>
+        </div>
+
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header">
+            <h4>⚙️ 5. Service Availability</h4>
+            <span class="tnc-arrow">▼</span>
+          </div>
+          <div class="tnc-body">We strive for 24/7 availability but do not guarantee uninterrupted access. Scheduled maintenance, updates, or technical issues may temporarily affect service. We are not liable for exam loss due to network or device failure on the user's end.</div>
+        </div>
+
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header">
+            <h4>🔄 6. Changes to Terms</h4>
+            <span class="tnc-arrow">▼</span>
+          </div>
+          <div class="tnc-body">Online Examination System reserves the right to update these Terms &amp; Conditions at any time. Continued use of the platform after changes constitutes your acceptance of the new terms. We encourage you to review these terms periodically.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <p>© 2026 Online Examination System. All rights reserved. Built with ❤️ for education.</p>
+  </footer>
+
+  <script>
+    function toggleTnc(el) { el.classList.toggle('open'); }
+  </script>
+
+</body>
+</html>

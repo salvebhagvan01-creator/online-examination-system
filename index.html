@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Examination System - A secure and interactive online examination system for students and educators.">
+  <title>Online Examination System - Online Examination System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== HOME PAGE EXTRA STYLES ===== */
+    * { box-sizing: border-box; }
+
+    body { font-family: 'Inter', sans-serif; }
+
+    /* --- NAVBAR --- */
+    .home-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(10,10,30,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s;
+    }
+    .home-nav.scrolled { padding: 10px 40px; background: rgba(10,10,30,0.98); }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-brand .logo { width: 38px; height: 38px; background: linear-gradient(135deg,#6c63ff,#48cfad); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .nav-brand span { font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-btn { background: linear-gradient(135deg,#6c63ff,#48cfad); color: #fff !important; padding: 9px 22px; border-radius: 50px; font-weight: 600 !important; }
+    .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(108,99,255,0.4); }
+
+    /* --- HERO --- */
+    .home-hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      text-align: center;
+      padding: 120px 20px 80px;
+      background: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(72,207,173,0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 100%, rgba(255,107,107,0.08) 0%, transparent 50%),
+                  #0a0a1e;
+      position: relative; overflow: hidden;
+    }
+    /* floating orbs */
+    .orb { position: absolute; border-radius: 50%; filter: blur(60px); animation: float 8s ease-in-out infinite; pointer-events: none; }
+    .orb-1 { width: 400px; height: 400px; background: rgba(108,99,255,0.12); top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 300px; height: 300px; background: rgba(72,207,173,0.1); bottom: -80px; right: -80px; animation-delay: 2s; }
+    .orb-3 { width: 200px; height: 200px; background: rgba(255,107,107,0.08); top: 40%; left: 60%; animation-delay: 4s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(108,99,255,0.12); border: 1px solid rgba(108,99,255,0.3);
+      color: #a78bfa; padding: 6px 18px; border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 28px; letter-spacing: 0.5px;
+      animation: fadeInDown 0.7s ease;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: #6c63ff; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 20px;
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+    .hero-title .grad {
+      background: linear-gradient(135deg, #6c63ff 0%, #48cfad 50%, #ff6b6b 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.6);
+      max-width: 540px; line-height: 1.7; margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeInUp 0.8s ease 0.3s both; }
+    .btn-hero-primary {
+      padding: 14px 36px; border-radius: 50px; font-size: 1rem; font-weight: 700;
+      background: linear-gradient(135deg, #6c63ff, #48cfad); color: #fff; text-decoration: none;
+      transition: all 0.3s; box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    }
+    .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(108,99,255,0.5); }
+    .btn-hero-secondary {
+      padding: 14px 36px; border-radius: 50px; font-size: 1rem; font-weight: 600;
+      border: 1.5px solid rgba(255,255,255,0.2); color: #fff; text-decoration: none;
+      background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+    .btn-hero-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex; gap: 40px; margin-top: 64px; padding: 24px 40px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; backdrop-filter: blur(10px);
+      animation: fadeInUp 0.8s ease 0.5s both;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .stat-item { text-align: center; }
+    .stat-item h3 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg,#6c63ff,#48cfad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .stat-item p { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    /* --- SECTION BASE (Tab System) --- */
+    .view-section { display: none; padding-top: 80px; min-height: calc(100vh - 80px); animation: fadeIn 0.4s ease; }
+    .view-section.active-section { display: block; }
+    
+    .home-section { padding: 90px 20px; }
+    .home-section.dark { background: #0a0a1e; }
+    .home-section.light { background: #0d0d28; }
+    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: #6c63ff; text-transform: uppercase; margin-bottom: 12px; }
+    .section-heading { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 800; color: #fff; margin-bottom: 14px; }
+    .section-sub { font-size: 1rem; color: rgba(255,255,255,0.55); max-width: 520px; line-height: 1.7; }
+    .container-home { max-width: 1100px; margin: 0 auto; }
+    
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+
+    /* --- FEATURES SECTION --- */
+    .features-section { text-align: center; }
+    .features-section .section-sub { margin: 0 auto 50px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .feat-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 32px 28px; text-align: left;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .feat-card::before {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(72,207,173,0.05));
+      transition: opacity 0.3s;
+    }
+    .feat-card:hover { border-color: rgba(108,99,255,0.4); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 18px; }
+    .feat-icon.purple { background: rgba(108,99,255,0.15); }
+    .feat-icon.green { background: rgba(72,207,173,0.15); }
+    .feat-icon.red { background: rgba(255,107,107,0.15); }
+    .feat-icon.blue { background: rgba(59,130,246,0.15); }
+    .feat-icon.orange { background: rgba(255,165,0,0.15); }
+    .feat-icon.pink { background: rgba(236,72,153,0.15); }
+    .feat-card h3 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .feat-card p { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* --- HOW IT WORKS --- */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 50px; }
+    .step-card { text-align: center; padding: 32px 20px; position: relative; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg,#6c63ff,#48cfad);
+      color: #fff; font-size: 1.3rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    }
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .step-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* --- ABOUT SECTION --- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    @media(max-width:768px){ .about-grid{grid-template-columns:1fr;gap:30px;} }
+    .about-visual {
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(72,207,173,0.1));
+      border: 1px solid rgba(108,99,255,0.2); border-radius: 24px;
+      padding: 40px 30px; text-align: center;
+    }
+    .about-visual .big-icon { font-size: 5rem; display: block; margin-bottom: 16px; }
+    .about-visual h3 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .about-visual p { color: rgba(255,255,255,0.55); font-size: 0.9rem; }
+    .about-text .section-sub { max-width: 100%; margin-bottom: 24px; }
+    .about-points { list-style: none; padding: 0; }
+    .about-points li { display: flex; align-items: flex-start; gap: 12px; color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 14px; line-height: 1.5; }
+    .about-points li .check { color: #48cfad; font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* --- TERMS & CONDITIONS --- */
+    .tnc-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 10px;
+    }
+    .tnc-item {
+      padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer; transition: background 0.2s;
+    }
+    .tnc-item:last-child { border-bottom: none; }
+    .tnc-item:hover { background: rgba(255,255,255,0.03); }
+    .tnc-header { display: flex; align-items: center; justify-content: space-between; }
+    .tnc-header h4 { font-size: 0.95rem; font-weight: 600; color: #fff; }
+    .tnc-arrow { color: rgba(255,255,255,0.4); transition: transform 0.3s; font-size: 0.85rem; }
+    .tnc-body { display: none; padding-top: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .tnc-item.open .tnc-arrow { transform: rotate(180deg); }
+    .tnc-item.open .tnc-body { display: block; }
+
+    /* --- CONTACT / OWNERSHIP --- */
+    .contact-card {
+      margin-top: 28px; padding: 24px;
+      background: rgba(108,99,255,0.1); border-left: 3px solid #6c63ff; border-radius: 8px;
+    }
+    .contact-card p { margin: 0 0 8px; color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+    .contact-card strong { color: #fff; }
+    .contact-card a { color: #6c63ff; text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    /* --- FOOTER --- */
+    .home-footer {
+      background: #06060f; padding: 60px 20px 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    @media(max-width:768px){ .footer-top{grid-template-columns:1fr; gap:30px;} }
+    .footer-brand .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-brand .logo .ico { width: 34px; height: 34px; background: linear-gradient(135deg,#6c63ff,#48cfad); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .footer-brand .logo span { font-size: 1.1rem; font-weight: 700; color: #fff; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 280px; }
+    .footer-col h4 { font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.7); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.4); font-size: 0.85rem; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: #6c63ff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-badges { display: flex; gap: 10px; }
+    .footer-badge { background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.2); color: #a78bfa; font-size: 0.75rem; padding: 4px 12px; border-radius: 50px; }
+
+    /* Animations */
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Mobile nav */
+    @media(max-width: 640px) {
+      .home-nav { padding: 14px 20px; }
+      .nav-links a:not(.nav-btn) { display: none; }
+      .stats-bar { gap: 20px; padding: 20px; }
+    }
+  </style>
+</head>
+<body style="background:#0a0a1e; margin:0; padding:0;">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="home-nav" id="homeNav">
+    <a href="#" class="nav-brand" onclick="switchTab('hero'); return false;">
+      <div class="logo">📝</div>
+      <span>Online Examination System</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="switchTab('features'); return false;">Features</a>
+      <a href="#" onclick="switchTab('how'); return false;">How it works</a>
+      <a href="#" onclick="switchTab('about'); return false;">About</a>
+      <a href="#" onclick="switchTab('tnc'); return false;">Terms &amp; Conditions</a>
+      <a href="#" onclick="switchTab('contact'); return false;">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="nav-btn">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO (Default View) ===== -->
+  <section id="hero-view" class="view-section active-section">
+    <div class="home-hero" style="min-height: calc(100vh - 80px); padding-top: 40px;">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+
+    <div class="hero-badge">
+      <span class="dot"></span>
+      🎓 Smart Online Examination Platform
+    </div>
+
+    <h1 class="hero-title">
+      Your Gateway to<br><span class="grad">Smart Examinations</span>
+    </h1>
+
+    <p class="hero-sub">
+      A modern, secure, and interactive platform for conducting online exams.
+      Built for students. Powered by innovation.
+    </p>
+
+    <div class="hero-btns">
+      <a href="register.html" class="btn-hero-primary">🚀 Get Started Free</a>
+      <a href="login.html" class="btn-hero-secondary">Sign In →</a>
+    </div>
+
+    <!-- Live stats from real DB -->
+    <div class="stats-bar" id="heroStats">
+      <div class="stat-item"><h3 id="statStudents">—</h3><p>Registered Students</p></div>
+      <div class="stat-item"><h3 id="statExams">—</h3><p>Exams Conducted</p></div>
+      <div class="stat-item"><h3 id="statSubjects">—</h3><p>Subjects Available</p></div>
+      <div class="stat-item"><h3>100%</h3><p>Secure &amp; Trusted</p></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section id="features-view" class="view-section home-section light features-section">
+    <div class="container-home">
+      <div class="section-label">Why Online Examination System?</div>
+      <h2 class="section-heading">Everything You Need to Succeed</h2>
+      <p class="section-sub">A complete ecosystem for learning and examination — built for the modern student.</p>
+
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="feat-icon purple">🔒</div>
+          <h3>Secure Authentication</h3>
+          <p>bcrypt-encrypted passwords with JWT tokens. Google Sign-In and Biometric login coming soon.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon green">⏱️</div>
+          <h3>Timed Examinations</h3>
+          <p>Auto-countdown timer with automatic submission when time runs out. No cheating, no extensions.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon red">📊</div>
+          <h3>Instant Results</h3>
+          <p>Get your score immediately after submission. Track your progress across all subjects over time.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon blue">🛠️</div>
+          <h3>Admin Dashboard</h3>
+          <p>Full control panel — manage students, teachers, subjects, questions, and view all results.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon orange">🎬</div>
+          <h3>Reference Videos</h3>
+          <p>Subject-wise YouTube video library. Learn at your own pace before taking the exam.</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon pink">📝</div>
+          <h3>PYQ Practice</h3>
+          <p>Practice previous year questions with instant answers and detailed explanations.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how-view" class="view-section home-section dark">
+    <div class="container-home" style="text-align:center;">
+      <div class="section-label">Simple Process</div>
+      <h2 class="section-heading">How It Works</h2>
+      <p class="section-sub" style="margin:0 auto;">Start your exam journey in 4 easy steps.</p>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">1</div>
+          <h3>Register</h3>
+          <p>Create your free student account in under a minute with your name and email.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">2</div>
+          <h3>Browse Subjects</h3>
+          <p>Explore available subjects, study reference videos and notes to prepare.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">3</div>
+          <h3>Take Exam</h3>
+          <p>Start a timed exam. Answer MCQs and written questions before the timer ends.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">4</div>
+          <h3>View Results</h3>
+          <p>Get instant score with percentage. Review your performance history anytime.</p>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about-view" class="view-section home-section light">
+    <div class="container-home">
+      <div class="section-label">About Us</div>
+      <h2 class="section-heading">Who We Are</h2>
+      <div class="about-grid" style="margin-top:40px;">
+        <div class="about-visual">
+          <span class="big-icon">🎓</span>
+          <h3>Built for Students</h3>
+          <p>A beginner-friendly platform that makes online exams simple, fair, and effective for everyone — from anywhere, on any device.</p>
+        </div>
+        <div class="about-text">
+          <p class="section-sub" style="max-width:100%; margin-bottom:24px;">Online Examination System is designed to make education accessible and evaluation fair. Our platform combines exam management with learning resources — all in one place.</p>
+          <ul class="about-points">
+            <li><span class="check">✅</span> Built with Node.js, Express, and MongoDB — fast and reliable.</li>
+            <li><span class="check">✅</span> Secure JWT authentication with bcrypt password hashing.</li>
+            <li><span class="check">✅</span> Mobile responsive — works on phone, tablet, and desktop.</li>
+            <li><span class="check">✅</span> Admin tools for teachers to manage everything with ease.</li>
+            <li><span class="check">✅</span> Reference videos, notes &amp; PYQs for complete exam preparation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TERMS & CONDITIONS ===== -->
+  <section id="tnc-view" class="view-section home-section dark">
+    <div class="container-home" style="max-width:840px;">
+      <div style="text-align:center; margin-bottom:40px;">
+        <div class="section-label">Legal</div>
+        <h2 class="section-heading">Terms &amp; Conditions</h2>
+        <p class="section-sub" style="margin:0 auto;">By using Online Examination System, you agree to the following terms.</p>
+      </div>
+      <div class="tnc-box">
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header"><h4>📋 1. Use of the Platform</h4><span class="tnc-arrow">▼</span></div>
+          <div class="tnc-body">Online Examination System is intended for educational use only. You must register with accurate personal information. Creating fake accounts or sharing login credentials is strictly prohibited and may result in permanent account suspension.</div>
+        </div>
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header"><h4>🎓 2. Exam Integrity</h4><span class="tnc-arrow">▼</span></div>
+          <div class="tnc-body">Students must complete exams independently and honestly. Any form of cheating, copying, or using external assistance during an examination is a violation of these terms and may result in disqualification and account suspension.</div>
+        </div>
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header"><h4>🔒 3. Privacy &amp; Data</h4><span class="tnc-arrow">▼</span></div>
+          <div class="tnc-body">We collect your name, email, and exam performance data to provide our service. We do not sell or share your personal data with third parties. Your password is encrypted using bcrypt and stored securely.</div>
+        </div>
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header"><h4>📁 4. Content Ownership</h4><span class="tnc-arrow">▼</span></div>
+          <div class="tnc-body">All exam questions, notes, and reference material on Online Examination System are the property of the respective administrators or educators. Students may not copy, redistribute, or reproduce this content without explicit permission.</div>
+        </div>
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header"><h4>⚙️ 5. Service Availability</h4><span class="tnc-arrow">▼</span></div>
+          <div class="tnc-body">We strive for 24/7 availability but do not guarantee uninterrupted access. Scheduled maintenance, updates, or technical issues may temporarily affect service. We are not liable for exam loss due to network or device failure on the user's end.</div>
+        </div>
+        <div class="tnc-item" onclick="toggleTnc(this)">
+          <div class="tnc-header"><h4>🔄 6. Changes to Terms</h4><span class="tnc-arrow">▼</span></div>
+          <div class="tnc-body">Online Examination System reserves the right to update these Terms &amp; Conditions at any time. Continued use of the platform after changes constitutes your acceptance of the new terms.</div>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / OWNERSHIP ===== -->
+  <section id="contact-view" class="view-section home-section light">
+    <div class="container-home" style="max-width:700px; text-align:center;">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-heading">Ownership &amp; Contact</h2>
+      <p class="section-sub" style="margin:0 auto 40px;">Have questions or need support? Reach out to us directly.</p>
+
+      <div class="contact-card" style="text-align:left;">
+        <p><strong>👤 Owner / Developer</strong></p>
+        <p style="font-size:1.1rem; margin-top:8px;">Name: <strong>Bhagvan Salve</strong></p>
+        <p>📞 Phone: <strong><a href="tel:8928119408" style="color:#48cfad;">8928119408</a></strong></p>
+        <p>📧 Email: <strong><a href="mailto:salvebhagvan01@gmail.com">salvebhagvan01@gmail.com</a></strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT & T&C LINKS (Hidden in tab mode, or kept for Hero) ===== -->
+  <section id="extra-links-view" class="view-section home-section dark" style="text-align:center; padding:60px 20px;">
+    <div class="container-home">
+      <p style="font-size:1rem; color:rgba(255,255,255,0.6); margin-bottom:24px;">Want to know more about us or our policies?</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="#" onclick="switchTab('about'); return false;" style="padding:12px 30px; border-radius:50px; background:rgba(108,99,255,0.15); border:1px solid rgba(108,99,255,0.3); color:#a78bfa; font-weight:600; text-decoration:none; font-size:0.9rem; transition:all 0.2s;">🎓 About Us</a>
+        <a href="#" onclick="switchTab('tnc'); return false;" style="padding:12px 30px; border-radius:50px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.7); font-weight:600; text-decoration:none; font-size:0.9rem; transition:all 0.2s;">📋 Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="home-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="ico">📝</div>
+            <span>Online Examination System</span>
+          </div>
+          <p>A modern online examination system combining secure testing with learning resources for students and educators.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#" onclick="switchTab('hero'); return false;">Home</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+          <a href="#" onclick="switchTab('about'); return false;">About</a>
+          <a href="#" onclick="switchTab('tnc'); return false;">Terms &amp; Conditions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Students</h4>
+          <a href="student/student-dashboard.html">Dashboard</a>
+          <a href="student/take-exam.html">Take Exam</a>
+          <a href="student/my-results.html">My Results</a>
+          <a href="student/videos.html">Reference Videos</a>
+          <a href="student/notes.html">Notes</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Online Examination System. All rights reserved. Built with ❤️ for education.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">🔒 Secure</span>
+          <span class="footer-badge">📱 Responsive</span>
+          <span class="footer-badge">⚡ Fast</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script>
+    // ---- Navbar scroll effect ----
+    window.addEventListener('scroll', () => {
+      document.getElementById('homeNav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // ---- Tab Switching Logic ----
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active-section'));
+      
+      if (tabId === 'hero') {
+        document.getElementById('hero-view').classList.add('active-section');
+        document.getElementById('extra-links-view').classList.add('active-section');
+      } else {
+        const targetView = document.getElementById(tabId + '-view');
+        if (targetView) targetView.classList.add('active-section');
+      }
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---- Reveal on scroll ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ---- Toggle Terms accordion ----
+    function toggleTnc(el) {
+      el.classList.toggle('open');
+    }
+
+    // ---- Load REAL stats from API ----
+    async function loadStats() {
+      try {
+        const [students, results, subjects] = await Promise.all([
+          Api.getStudents().catch(() => []),
+          Api.getResults().catch(() => []),
+          Api.getSubjects().catch(() => [])
+        ]);
+        document.getElementById('statStudents').textContent = (students.data || students).length || '—';
+        document.getElementById('statExams').textContent    = (results.data  || results).length  || '—';
+        document.getElementById('statSubjects').textContent = (subjects.data || subjects).length || '—';
+      } catch(e) { /* silently fail if backend not running */ }
+    }
+
+    // ---- Redirect if logged in ----
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStats();
+      const session = Auth.getSession();
+      if (session) {
+        const navLinks = document.getElementById('navLinks');
+        const dashLink = session.role === 'admin'
+          ? 'admin/admin-dashboard.html' : 'student/student-dashboard.html';
+        navLinks.innerHTML = `
+          <a href="#" onclick="switchTab('features'); return false;">Features</a>
+          <a href="#" onclick="switchTab('about'); return false;">About</a>
+          <a href="#" onclick="switchTab('tnc'); return false;">Terms &amp; Conditions</a>
+          <a href="#" onclick="switchTab('contact'); return false;">Contact</a>
+          <a href="${dashLink}">My Dashboard</a>
+          <a href="#" onclick="Auth.logout();return false;" class="nav-btn">Logout</a>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

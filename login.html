@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to Online Examination System - Secure authentication for students and administrators.">
+  <title>Login - Online Examination System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="icon">📝</div>
+      <span>Online Examination System</span>
+    </a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="register.html" class="btn-nav-primary">Register</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container container-sm" style="padding-top: 40px;">
+
+      <div class="form-card animate-fade-up">
+        <div class="form-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue to Online Examination System</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('student')" id="tabStudent">🎓 Student</button>
+          <button class="tab-btn" onclick="switchTab('admin')" id="tabAdmin">🛡️ Admin</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <input type="hidden" id="loginRole" value="student">
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+            Sign In
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Don't have an account? <a href="register.html" style="color: var(--primary-light); font-weight: 500;">Register here</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = Auth.getSession();
+      if (session) {
+        if (session.role === 'admin') window.location.href = 'admin/admin-dashboard.html';
+        else window.location.href = 'student/student-dashboard.html';
+      }
+    });
+
+    function switchTab(role) {
+      document.getElementById('loginRole').value = role;
+      document.getElementById('tabStudent').classList.toggle('active', role === 'student');
+      document.getElementById('tabAdmin').classList.toggle('active', role === 'admin');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'Signing in...';
+      btn.disabled = true;
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('loginRole').value;
+      const result = await Auth.login(username, password, role);
+      if (result.success) {
+        Notification.success('Login successful! Redirecting...');
+        setTimeout(() => {
+          if (role === 'admin') window.location.href = 'admin/admin-dashboard.html';
+          else window.location.href = 'student/student-dashboard.html';
+        }, 1000);
+      } else {
+        Notification.error(result.message);
+        btn.textContent = 'Sign In';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
